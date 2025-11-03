@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="أفضل تشكيلة من العطور الرجالية الفاخرة والمميزة ">
+    <title>عطور رجالية | otrujjah</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="assets/style.min.css">
+</head>
+<body data-page-type="category" data-category="men-luxury">
+
+    <header class="main-header">
+        <div class="container header-container">
+            <div class="logo-section">
+                <a href="index.html" class="logo-link">
+                    <img src="assets/images/logo.png" alt="Otrujjah Logo" class="logo-image">
+                </a>
+            </div>
+            <div class="search-section">
+                <div class="search-wrapper">
+                    <input type="text" id="search-input" class="search-input" placeholder="ابحث عن عطرك المفضل في otrujjah..." autocomplete="off">
+                    <button id="search-btn" class="search-button"> <i class="fas fa-search"></i> </button>
+                </div>
+                <div id="search-suggestions" class="search-suggestions"></div>
+            </div>
+            <nav class="nav-section">
+                <div id="nav-links" class="nav-links">
+                    <a href="index.html" class="nav-link"> <i class="fas fa-home"></i> الرئيسية </a>
+                    <a href="#products" class="nav-link"> <i class="fas fa-spray-can"></i> المنتجات </a>
+                    <a href="car.html" class="nav-link cart-button"> <i class="fas fa-shopping-cart"></i> السلة <span class="cart-badge" id="cart-count">0</span> </a>
+                    <a href="favoret.html" class="nav-link wishlist-button"> <i class="fas fa-heart"></i> المفضلة <span class="wishlist-badge" id="wishlist-count">0</span> </a>
+                    <div class="user-account-dropdown">
+                        <button class="nav-link account-button" id="account-toggle"> <i class="fas fa-user-circle"></i> <span id="user-name-display">حسابي</span> <i class="fas fa-chevron-down dropdown-icon"></i> </button>
+                        <div class="account-dropdown-menu" id="account-menu">
+                            <div class="guest-menu" id="guest-menu">
+                                <div class="dropdown-header"><i class="fas fa-user-circle"></i><div><h4>مرحباً بك في otrujjah!</h4><p>سجل الدخول للمتابعة</p></div></div>
+                                <div class="dropdown-actions">
+                                    <a href="login.html" class="dropdown-btn primary"><i class="fas fa-sign-in-alt"></i> تسجيل الدخول</a>
+                                    <a href="register.html" class="dropdown-btn secondary"><i class="fas fa-user-plus"></i> إنشاء حساب</a>
+                                </div>
+                            </div>
+                            <div class="logged-in-menu" id="logged-in-menu" style="display: none;">
+                                <div class="dropdown-header"><div class="user-avatar"><i class="fas fa-user"></i></div><div><h4 id="user-full-name"></h4><p id="user-email"></p></div></div>
+                                <div class="dropdown-divider"></div>
+                                <a href="#" onclick="showProfileModal()" class="dropdown-item"><i class="fas fa-user"></i> الملف الشخصي</a>
+                                <a href="#" onclick="showOrdersModal()" class="dropdown-item"><i class="fas fa-box"></i> طلباتي</a>
+                                <a href="favoret.html" class="dropdown-item"><i class="fas fa-heart"></i> المفضلة</a>
+                                <div class="dropdown-divider"></div>
+                                <a href="#" onclick="logout()" class="dropdown-item logout"><i class="fas fa-sign-out-alt"></i> تسجيل الخروج</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <button id="mobile-menu-toggle" class="mobile-menu-toggle"> <span></span> <span></span> <span></span> </button>
+            </nav>
+        </div>
+        <div id="mobile-menu" class="mobile-menu">
+            <div class="mobile-menu-content">
+                <div id="mobile-nav-links" class="mobile-nav-links"></div>
+            </div>
+        </div>
+    </header>
+
+    <section class="page-header">
+        <div class="container">
+            <h1 id="category-title">عطور رجالية</h1>
+            <div class="breadcrumb">
+                <a href="index.html">الرئيسية</a>
+                <span>/</span>
+                <span id="breadcrumb-category">عطور رجالية</span>
+            </div>
+        </div>
+    </section>
+
+    <section class="filters-section">
+        <div class="container">
+            <h2 class="filters-title">ابحث حسب النوتة العطرية</h2>
+            <p class="filters-subtitle">اختر النوتة المفضلة لديك </p> <div class="filter-buttons-container">
+                <button class="filter-btn active" data-filter="all"><i class="fas fa-star"></i><span>الكل</span></button>
+                <button class="filter-btn" data-filter="rose"><i class="fas fa-rose"></i><span>ورد</span></button>
+                <button class="filter-btn" data-filter="citrus"><i class="fas fa-lemon"></i><span>حمضيات</span></button>
+                <button class="filter-btn" data-filter="vanilla"><i class="fas fa-leaf"></i><span>فانيليا</span></button>
+                <button class="filter-btn" data-filter="musk"><i class="fas fa-heart"></i><span>مسك</span></button>
+                <button class="filter-btn" data-filter="woody"><i class="fas fa-tree"></i><span>خشبي</span></button>
+            </div>
+            <div class="filter-info">
+                <p id="filter-result-text">يتم عرض جميع المنتجات في هذا القسم</p> </div>
+        </div>
+    </section>
+
+    <section id="products" class="products-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">مجموعة العطور الرجالية</h2>
+                <p class="section-subtitle">اختر عطرك الرجالي المثالي من مجموعتنا الفاخرة</p>
+            </div>
+            <div class="products-controls">
+                <div class="sort-container">
+                    <label for="sort-select">ترتيب حسب:</label>
+                    <select id="sort-select" class="sort-select">
+                        <option value="newest">الأحدث</option>
+                        <option value="price-low">السعر: من الأقل للأعلى</option>
+                        <option value="price-high">السعر: من الأعلى للأقل</option>
+                        <option value="name">الاسم: أ-ي</option>
+                    </select>
+                </div>
+                <div class="view-options">
+                    <button class="view-btn grid-view active" id="grid-view-btn"><i class="fas fa-th-large"></i></button>
+                    <button class="view-btn list-view" id="list-view-btn"><i class="fas fa-list"></i></button>
+                </div>
+            </div>
+            <div id="product-list" class="product-grid"></div>
+            <div id="no-products-message" class="no-products-message" style="display: none;">
+                <div class="no-products-icon"><i class="fas fa-search"></i></div>
+                <h3>لا توجد عطور مطابقة</h3>
+                <p>جرب تغيير معايير البحث أو الفلترة</p>
+                <button class="btn-primary" onclick="resetFilters()"><i class="fas fa-redo"></i> إعادة تعيين الفلاتر</button>
+            </div>
+        </div>
+    </section>
+
+    <section class="featured-section">
+        <div class="container">
+            <h2 class="featured-title">لماذا تختارنا</h2>
+            <div class="featured-grid">
+                <div class="featured-card">
+                    <div class="featured-icon"><i class="fas fa-certificate"></i></div>
+                    <h3>عطور أصلية 100%</h3><p>جميع منتجاتنا أصلية مع ضمان الجودة والأصالة</p>
+                </div>
+                <div class="featured-card">
+                    <div class="featured-icon"><i class="fas fa-shipping-fast"></i></div>
+                    <h3>توصيل سريع</h3><p>شحن آمن وسريع إلى جميع أنحاء الجمهورية</p>
+                </div>
+                <div class="featured-card">
+                    <div class="featured-icon"><i class="fas fa-shield-alt"></i></div>
+                    <h3>ضمان الرضا</h3><p>ضمان 100% أو استرجاع أموالك بدون شروط</p>
+                </div>
+                <div class="featured-card">
+                    <div class="featured-icon"><i class="fas fa-headset"></i></div>
+                    <h3>دعم عملاء متميز</h3><p>فريق دعم متاح 24/7 للإجابة على استفساراتك</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="faq-section">
+        <div class="container">
+            <h2 class="section-title">الأسئلة الشائعة</h2>
+            <div class="faq-container">
+                <div class="faq-item">
+                    <button class="faq-question" onclick="toggleFaq(this)"><span>ما هي سياسة الاسترجاع ؟</span><i class="fas fa-chevron-down"></i></button>
+                    <div class="faq-answer"><p>يمكنك استرجاع أي منتج خلال 14 يوم من تاريخ الشراء. يجب أن يكون المنتج في حالته الأصلية بدون فتح</p></div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question" onclick="toggleFaq(this)"><span>كم تستغرق عملية الشحن من otrujjah؟</span><i class="fas fa-chevron-down"></i></button>
+                    <div class="faq-answer"><p>الشحن يستغرق من 2 إلى 5 أيام عمل حسب محافظتك. قد تأخذ القاهرة والإسكندرية يوم عمل واحد</p></div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question" onclick="toggleFaq(this)"><span>هل عطورنا أصلية 100%؟</span><i class="fas fa-chevron-down"></i></button>
+                    <div class="faq-answer"><p>نعم، جميع عطورنا أصلية 100% ومستوردة من المصادر الموثوقة. نقدم ضمان الأصالة على كل منتج</p></div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question" onclick="toggleFaq(this)"><span>هل يمكن الدفع عند الاستلام ؟</span><i class="fas fa-chevron-down"></i></button>
+                    <div class="faq-answer"><p>نعم، توفر خيار الدفع عند الاستلام لجميع محافظات مصر بالإضافة إلى طرق دفع أخرى آمنة</p></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container footer-container">
+            <div class="footer-content">
+                <div class="footer-section about-section">
+                    <h3>عن otrujjah</h3>
+                    <p>متجر otrujjah متخصص في بيع العطور الفاخرة والأصلية من أفضل العلامات التجارية العالمية بأسعار تنافسية</p>
+                    <div class="social-links">
+                        <a href="https://www.facebook.com/profile.php?id=100063940726654" class="social-link facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://wa.me/message/X7YJJ6GMUU2GC1" class="social-link whatsapp"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section links-section">
+                    <h3>روابط سريعة</h3>
+                    <ul class="footer-links">
+                        <li><a href="index.html">الرئيسية</a></li>
+                        <li><a href="#products">المنتجات</a></li>
+                        <li><a href="car.html">السلة</a></li>
+                        <li><a href="favoret.html">المفضلة</a></li>
+                        <li><a href="login.html">تسجيل الدخول</a></li>
+                        <li><a href="register.html">إنشاء حساب</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section contact-section">
+                    <h3>تواصل معنا</h3>
+                    <div class="contact-info">
+                        <p><i class="fas fa-envelope"></i><span>info@otrujjah.com</span></p>
+                        <p><i class="fas fa-phone"></i><span>+20 110 083 6700</span></p>
+                        <p><i class="fas fa-map-marker-alt"></i><span>القاهرة، مصر</span></p>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 otrujjah | . جميع الحقوق محفوظة.</p>
+            </div>
+        </div>
+    </footer>
+
+    <button id="back-to-top" class="back-to-top" onclick="scrollToTop()"> <i class="fas fa-arrow-up"></i> </button>
+
+    <script src="assets/main.min.js"></script>
+    
+    <script>
+    // Backup filterByCategory function in case main.js doesn't load it
+    if (typeof window.filterByCategory === 'undefined') {
+        window.filterByCategory = function(category) {
+            const categoryPages = {
+                'gift': 'gifts.html',
+                'wedding': 'aris.html',
+                'bride': 'arosa.html',
+                'summer': 'summer.html',
+                'winter': 'winter.html',
+                'women': 'women.html',
+                'women-luxury': 'women.html',
+                'men': 'mens.html',
+                'men-luxury': 'mens.html',
+                'occasions': 'monaspa.html'
+            };
+            
+            const page = categoryPages[category];
+            if (page) {
+                window.location.href = page;
+            } else {
+                console.warn('Unknown category:', category);
+                window.location.href = 'index.html';
+            }
+        };
+        console.log('✅ filterByCategory loaded as backup');
+    } else {
+        console.log('✅ filterByCategory already exists from main.js');
+    }
+    </script>
+</body>
+</html>

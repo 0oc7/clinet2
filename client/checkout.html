@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="إتمام الطلب في متجر otrujjah للعطور الفاخرة الأصلية">
+    <title>إتمام الطلب | otrujjah - متجر العطور الفاخرة</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="assets/style.min.css">
+</head>
+<body data-page-type="checkout">
+    <header class="main-header">
+        <div class="container header-container">
+             <div class="logo-section">
+    <a href="index.html" class="logo-link">
+        <img src="assets/images/logo.png" alt="Otrujjah Logo" class="logo-image">
+    </a>
+</div>
+            <nav class="nav-section">
+                <div class="nav-links">
+                    <a href="index.html" class="nav-link">
+                        <i class="fas fa-home"></i> الرئيسية
+                    </a>
+                    <a href="index.html#products" class="nav-link">
+                        <i class="fas fa-spray-can"></i> المنتجات
+                    </a>
+                    <a href="car.html" class="nav-link">
+                        <i class="fas fa-shopping-cart"></i> السلة
+                        <span class="cart-badge" id="cart-count">0</span>
+                    </a>
+                    <a href="favoret.html" class="nav-link">
+                        <i class="fas fa-heart"></i> المفضلة
+                        <span class="wishlist-badge" id="wishlist-count">0</span>
+                    </a>
+                    <div class="user-account-dropdown">
+                        <button class="nav-link account-button" id="account-toggle">
+                            <i class="fas fa-user-circle"></i>
+                            <span id="user-name-display">حسابي</span>
+                            <i class="fas fa-chevron-down dropdown-icon"></i>
+                        </button>
+                        <div class="account-dropdown-menu" id="account-menu">
+                            <div class="guest-menu" id="guest-menu">
+                                <div class="dropdown-header">
+                                    <i class="fas fa-user-circle"></i>
+                                    <div>
+                                        <h4>مرحباً بك في otrujjah!</h4>
+                                        <p>سجل الدخول للمتابعة</p>
+                                    </div>
+                                </div>
+                                <div class="dropdown-actions">
+                                    <a href="login.html" class="dropdown-btn primary">
+                                        <i class="fas fa-sign-in-alt"></i> تسجيل الدخول
+                                    </a>
+                                    <a href="register.html" class="dropdown-btn secondary">
+                                        <i class="fas fa-user-plus"></i> إنشاء حساب
+                                    </a>
+                                </div>
+                            </div>
+
+                            <div class="logged-in-menu" id="logged-in-menu" style="display: none;">
+                                <div class="dropdown-header">
+                                    <div class="user-avatar">
+                                        <i class="fas fa-user"></i>
+                                    </div>
+                                    <div>
+                                        <h4 id="user-full-name"></h4>
+                                        <p id="user-email"></p>
+                                    </div>
+                                </div>
+                                <div class="dropdown-divider"></div>
+                                <a href="#" onclick="showProfileModal()" class="dropdown-item">
+                                    <i class="fas fa-user"></i> الملف الشخصي
+                                </a>
+                                <a href="#" onclick="showOrdersModal()" class="dropdown-item">
+                                    <i class="fas fa-box"></i> طلباتي
+                                </a>
+                                <a href="favoret.html" class="dropdown-item">
+                                    <i class="fas fa-heart"></i> المفضلة
+                                </a>
+                                <div class="dropdown-divider"></div>
+                                <a href="#" onclick="logout()" class="dropdown-item logout">
+                                    <i class="fas fa-sign-out-alt"></i> تسجيل الخروج
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                 <button id="mobile-menu-toggle" class="mobile-menu-toggle">
+                    <span></span><span></span><span></span>
+                </button>
+            </nav>
+        </div>
+         <div id="mobile-menu" class="mobile-menu">
+            <div class="mobile-menu-content">
+                <div id="mobile-nav-links" class="mobile-nav-links"></div>
+            </div>
+        </div>
+    </header>
+
+    <section class="checkout-progress">
+        <div class="container">
+            <div class="progress-steps">
+                <div class="progress-step active">
+                    <div class="step-icon"><i class="fas fa-shopping-cart"></i></div>
+                    <span>السلة</span>
+                </div>
+                <div class="progress-line active"></div>
+                <div class="progress-step active">
+                    <div class="step-icon"><i class="fas fa-info-circle"></i></div>
+                    <span>معلومات الشحن</span>
+                </div>
+                <div class="progress-line active"></div> <div class="progress-step active">
+                    <div class="step-icon"><i class="fas fa-credit-card"></i></div>
+                    <span>الدفع</span>
+                </div>
+                <div class="progress-line"></div>
+                <div class="progress-step">
+                    <div class="step-icon"><i class="fas fa-check-circle"></i></div>
+                    <span>تأكيد</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="page-header">
+        <div class="container">
+            <h1>إتمام الطلب</h1>
+            <div class="breadcrumb">
+                <a href="index.html">الرئيسية</a>
+                <span>/</span>
+                <a href="car.html">السلة</a>
+                <span>/</span>
+                <span>إتمام الطلب</span>
+            </div>
+        </div>
+    </section>
+
+    <section class="checkout-section">
+        <div class="container">
+            <div class="checkout-container">
+                <div class="checkout-form-container">
+                    <form id="checkout-form"> <div class="checkout-card">
+                            <h3 class="card-title">
+                                <i class="fas fa-user"></i> معلومات شخصية
+                            </h3>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>الاسم الأول *</label>
+                                    <input type="text" id="first-name" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>الاسم الأخير *</label>
+                                    <input type="text" id="last-name" required>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>رقم الهاتف *</label>
+                                    <input type="tel" id="phone" required placeholder="01xxxxxxxxx" pattern="01[0-9]{9}">
+                                </div>
+                                <div class="form-group">
+                                    <label>البريد الإلكتروني (اختياري)</label>
+                                    <input type="email" id="email">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="checkout-card">
+                            <h3 class="card-title">
+                                <i class="fas fa-map-marker-alt"></i> عنوان الشحن
+                            </h3>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>المحافظة *</label>
+                                    <select id="governorate" required> <option value="">اختر المحافظة</option>
+                                        <option value="cairo">القاهرة</option>
+                                        <option value="giza">الجيزة</option>
+                                        <option value="alexandria">الإسكندرية</option>
+                                        <option value="dakahlia">الدقهلية</option>
+                                        <option value="sharqia">الشرقية</option>
+                                        <option value="gharbia">الغربية</option>
+                                        <option value="other">أخرى</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label>المدينة / المنطقة *</label>
+                                    <input type="text" id="city" required>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label>العنوان بالتفصيل *</label>
+                                <textarea id="address" required rows="3" placeholder="اكتب عنوانك بالتفصيل (اسم الشارع، رقم المبنى، الدور، الشقة...)"></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label>ملاحظات إضافية (اختياري)</label>
+                                <textarea id="notes" rows="2" placeholder="أي ملاحظات خاصة بالطلب"></textarea>
+                            </div>
+                        </div>
+
+                        <div class="checkout-card">
+                            <h3 class="card-title">
+                                <i class="fas fa-credit-card"></i> طريقة الدفع
+                            </h3>
+                            <div class="payment-methods">
+                                <label class="payment-option">
+                                    <input type="radio" name="payment" value="cod" checked>
+                                    <div class="payment-content">
+                                        <i class="fas fa-money-bill-wave"></i>
+                                        <div>
+                                            <h4>الدفع عند الاستلام</h4>
+                                            <p>ادفع نقداً عند استلام طلبك</p>
+                                        </div>
+                                    </div>
+                                </label>
+
+                                <label class="payment-option">
+                                    <input type="radio" name="payment" value="vodafone">
+                                    <div class="payment-content">
+                                        <i class="fas fa-mobile-alt"></i>
+                                        <div>
+                                            <h4>فودافون كاش</h4>
+                                            <p>سيتم تحويلك لواتساب لإتمام الدفع</p>
+                                        </div>
+                                    </div>
+                                </label>
+
+                                <label class="payment-option">
+                                    <input type="radio" name="payment" value="instapay">
+                                    <div class="payment-content">
+                                        <i class="fas fa-qrcode"></i> <div>
+                                            <h4>انستا باي (InstaPay)</h4>
+                                            <p>سيتم تحويلك لواتساب لإتمام الدفع</p>
+                                        </div>
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="checkout-card">
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="terms" required>
+                                <span>أوافق على <a href="#" onclick="showPoliciesModal()">الشروط والأحكام</a> وسياسة الخصوصية</span>
+                            </label>
+                        </div>
+
+                        <button type="submit" class="btn-primary btn-block submit-order-btn"> <i class="fas fa-check-circle"></i>
+                            تأكيد الطلب
+                        </button>
+                    </form>
+                </div>
+
+                <div class="order-summary-container">
+                    <div class="order-summary-card sticky">
+                        <h3>ملخص الطلب</h3>
+                        
+                        <div id="order-items" class="order-items">
+                            </div>
+
+                        <div class="summary-divider"></div>
+
+                        <div class="summary-row">
+                            <span>المجموع الفرعي:</span>
+                            <span id="checkout-subtotal">0 جنيه</span>
+                        </div>
+
+                        <div class="summary-row">
+                            <span>الشحن:</span>
+                            <span id="checkout-shipping">50 جنيه</span>
+                        </div>
+
+                        <div class="summary-divider"></div>
+
+                        <div class="summary-row total-row">
+                            <span>المجموع الكلي:</span>
+                            <span id="checkout-total">0 جنيه</span>
+                        </div>
+
+                        <div class="security-badges">
+                            <div class="security-badge">
+                                <i class="fas fa-lock"></i>
+                                <span>معاملات آمنة 100%</span>
+                            </div>
+                            <div class="security-badge">
+                                <i class="fas fa-shield-alt"></i>
+                                <span>حماية البيانات</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container footer-container">
+            <div class="footer-content">
+                 <div class="footer-section about-section">
+                    <h3>عن otrujjah</h3>
+                    <p>متجر otrujjah متخصص في بيع العطور الفاخرة والأصلية من أفضل العلامات التجارية العالمية بأسعار تنافسية</p>
+                    <div class="social-links">
+                        <a href="https://www.facebook.com/profile.php?id=100063940726654" class="social-link facebook">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="https://wa.me/message/X7YJJ6GMUU2GC1" class="social-link whatsapp">
+                            <i class="fab fa-whatsapp"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="footer-section links-section">
+                    <h3>روابط سريعة</h3>
+                    <ul class="footer-links">
+                        <li><a href="index.html">الرئيسية</a></li>
+                        <li><a href="index.html#products">المنتجات</a></li>
+                        <li><a href="car.html">السلة</a></li>
+                        <li><a href="favoret.html">المفضلة</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section contact-section">
+                    <h3>تواصل معنا</h3>
+                    <div class="contact-info">
+                        <p><i class="fas fa-envelope"></i> info@otrujjah.com</p>
+                        <p><i class="fas fa-phone"></i> +20 110 083 6700</p>
+                        <p><i class="fas fa-map-marker-alt"></i> القاهرة، مصر</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2025 otrujjah | . جميع الحقوق محفوظة.</p>
+            </div>
+        </div>
+    </footer>
+
+     <button id="back-to-top" class="back-to-top" onclick="scrollToTop()">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <script src="assets/main.min.js"></script>
+    </body>
+</html>
